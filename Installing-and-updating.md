@@ -148,6 +148,3 @@ it by hand.
 | `~/jeSDR/data/recordings/` | recordings |
 | `~/jeSDR/data/bigcty.dat` | the country file |
 | `~/jeSDR/data/jesdr_cert.pem`, `jesdr_key.pem` | the HTTPS certificate |
-
-Upgrading from RigSDR: the first start copies `~/rigsdr/data` to
-`~/jeSDR/data` and leaves the old folder alone.
