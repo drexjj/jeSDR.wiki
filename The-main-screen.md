@@ -24,7 +24,7 @@ From left to right:
 | **RX / TX** | press and hold to transmit (push-to-talk) |
 
 On another device a 🔈 button next to PTT plays the receiver in that browser
-(see [Connecting other programs](Connecting-other-programs#listening-in-a-browser)).
+(see [Connecting other programs](Connecting-other-programs#browser-audio)).
 
 ### Volume
 
