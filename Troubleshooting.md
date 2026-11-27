@@ -114,9 +114,14 @@ user's PipeWire is not running: log in to the desktop once, or run `sudo
 loginctl enable-linger <user>` and reboot. Restart the program after
 jeSDR started: some list audio devices only when they start.
 
-**The desktop's sound goes to the transmitter.** *jeSDR Transmit* became the
-desktop's default output (no other output on the Pi): pick another output in
-the volume menu.
+**The desktop's sound goes to the transmitter.** *jeSDR Transmit* was chosen
+as the desktop's output: pick *jeSDR Speaker* in the volume menu.
+
+**No sound from SDROxide (or another program) on the radio's speaker.** The
+program must play to *jeSDR Speaker*: choose it as the program's audio
+output or in the desktop's volume menu (the desktop keeps an output you
+picked before). `status` on the console shows *jeSDR Speaker in use* while
+it plays. The radio's volume knob sets its level.
 
 **No DX cluster spots.** Set *My call sign*, turn *Cluster connection* ON in
 **More → Station**, and check *DX cluster spots on the scope* in

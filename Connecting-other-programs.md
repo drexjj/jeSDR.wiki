@@ -9,7 +9,7 @@ The radio serves itself to other programs on the Pi and on your network:
 | **HPSDR Protocol 1** (Hermes-Lite 2) | UDP 1024 | SDROxide, SparkSDR, SDR Console: the program does the DSP and sends TX IQ |
 | **Web UI** | TCP 8443 (HTTPS), 8080 | the radio's screen in any browser |
 | **Console** | TCP 8081 | set-up and status ([Console commands](Console-commands)) |
-| **Audio devices** | PipeWire: *jeSDR Receive*, *jeSDR Transmit* | the radio's audio for programs on the Pi ([below](#audio-for-programs-on-the-pi)) |
+| **Audio devices** | PipeWire: *jeSDR Receive*, *jeSDR Transmit*, *jeSDR Speaker* | the radio's audio for programs on the Pi ([below](#audio-for-programs-on-the-pi)) |
 | **MIDI** | ALSA `jeSDR:Controls` | the knobs, key and PTT ([MIDI](Tuning-knobs-and-MIDI#midi)) |
 | **WSJT-X UDP**, **ADIF UDP** | your choice | GridTracker, JTAlert, Log4OM, N1MM+ |
 
@@ -42,6 +42,7 @@ jeSDR gives programs on the Pi audio devices of their own, through PipeWire:
 |---|---|---|
 | **jeSDR Receive** | input (a microphone, to the program) | what the radio hears: 48 kHz mono, before the noise reduction and the speaker's equalizer |
 | **jeSDR Transmit** | output (a speaker, to the program) | what the radio sends when it transmits in DIGI or JS8 |
+| **jeSDR Speaker** | output | played on the radio's speaker (and the headset's headphones), at the volume knob's level; the desktop's default output |
 
 Programs that use PulseAudio or PipeWire (WSJT-X, JS8Call, fldigi, Qt and
 GTK programs) list them by these names; ALSA-only programs reach them
@@ -56,11 +57,14 @@ loopback cards any more.)
   in the package): it carries the radio's I/Q signal, not sound to play.
 - The package keeps the radio user's PipeWire running from boot (`loginctl
   enable-linger`), so the devices are there before anyone logs in.
-- The devices ask PipeWire not to make them the system's default speaker or
-  microphone, but on a Pi with no other audio output (HDMI and headphones
-  off) the desktop may still pick *jeSDR Transmit*: choose another output in
-  the desktop's volume menu, or system sounds would go to the transmitter
-  whenever the radio transmits in DIGI.
+- *jeSDR Speaker* asks to be the desktop's default output, so a program
+  that just plays to "the speaker" is heard on the radio. While a program
+  plays into it, the speaker plays that program instead of the radio's own
+  receiver; when it stops, the receiver comes back. The speaker stays quiet
+  while transmitting, as always.
+- *jeSDR Receive* and *jeSDR Transmit* ask never to be the default. If you
+  once chose another output in the desktop's volume menu, the desktop keeps
+  that choice: pick *jeSDR Speaker* there (or in the program) instead.
 
 `status` on the console shows whether a program is using each device. On
 Raspberry Pi OS Lite the package installs PipeWire; programs there (fldigi
@@ -82,8 +86,16 @@ turn it off in SDROxide *or* set *HPSDR swap I/Q*, not both). SDROxide
 modulates and sends IQ; full scale is the radio's calibrated full power at
 Drive 100.
 
+**Hearing SDROxide on the radio's speaker:** SDROxide demodulates for
+itself and plays to the Pi's default output, which is *jeSDR Speaker*: its
+audio comes out of the radio's speaker, at the radio's volume knob, in
+place of the radio's own receiver while SDROxide plays. If it plays
+elsewhere, choose *jeSDR Speaker* as SDROxide's audio output (or in the
+desktop's volume menu).
+
 With a TCI client the radio's mode follows the client's, and with *Speaker
-follows TCI* the speaker tunes to where you click in the client's waterfall.
+follows TCI* the radio's own receiver tunes to where you click in the
+client's waterfall (what you hear when SDROxide is not playing).
 
 *Speaker follows TCI* (`FOLLOW`, ON) is under **More → Network → TCI**:
 
