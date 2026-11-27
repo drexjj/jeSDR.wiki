@@ -50,6 +50,11 @@ transmitter and S-meter calibration and the voice keyer's messages. Keep a
 copy off the radio: SD cards fail. Recordings and the web certificate are not
 included.
 
+On the radio's own screen, this and the other download buttons (recordings,
+Export ADIF, activation files) open a **Save** dialog, so you can pick the
+folder or a USB stick. From another computer the file goes to that
+browser's downloads as usual.
+
 **Restore from a file…** checks the archive, keeps the files it replaces in
 `~/jeSDR/data/before-restore-*`, puts the backup's in and restarts the radio.
 Restore on the same radio: the calibration belongs to its hardware.
