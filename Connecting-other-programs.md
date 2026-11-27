@@ -93,9 +93,12 @@ place of the radio's own receiver while SDROxide plays. If it plays
 elsewhere, choose *jeSDR Speaker* as SDROxide's audio output (or in the
 desktop's volume menu).
 
-With a TCI client the radio's mode follows the client's, and with *Speaker
-follows TCI* the radio's own receiver tunes to where you click in the
-client's waterfall (what you hear when SDROxide is not playing).
+With a TCI client the radio's mode follows the client's: USB, LSB, CW, AM,
+FM and DIGL switch the radio. DIGU keeps the radio's own digital mode (FT8,
+FT4, FT2, JTTY, RTTY, PSK, RADE, DIGI) and otherwise chooses DIGI; in JS8
+the radio stays in JS8 (JS8Call asks for USB). With *Speaker follows TCI*
+the radio's own receiver tunes to where you click in the client's waterfall
+(what you hear when SDROxide is not playing).
 
 *Speaker follows TCI* (`FOLLOW`, ON) is under **More → Network → TCI**:
 
