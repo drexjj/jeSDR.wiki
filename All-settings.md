@@ -10,7 +10,7 @@ Every setting by its console name, with the menu page it is on. Type
 | `ANF` | Auto notch | [Receive](Receive) | OFF | ON, OFF |
 | `APF` | CW peak filter | [CW](CW-voice-keyer-and-recordings) | OFF | ON, OFF |
 | `ATT` | Attenuator | [Receive](Receive) | OFF | OFF, 6, 12, 18 |
-| `AUDIO` | Volume | [Receive](Receive) | 60 | 0–100 |
+| `AUDIO` | Volume | [Receive](Receive) | 20 | 0–100 |
 | `BATT` | Battery protection | [Power & battery](Power-backup-shutdown-and-about) | OFF | OFF, LIFEPO4, AGM |
 | `BATT_SHUT` | Shut down when flat | [Power & battery](Power-backup-shutdown-and-about) | OFF | ON, OFF |
 | `BFO` | Birdie shift | [Calibration](PA-power-and-calibration) | 0 | -3000–3000 |

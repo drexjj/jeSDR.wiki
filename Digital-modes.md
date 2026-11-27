@@ -19,7 +19,10 @@ time, SNR, time offset, audio frequency, message and the sender's country.
 CQs are green, messages to you red, your own transmissions amber. In the
 sender's call, **bold orange** means never worked, dimmed means worked on
 this band and a dotted underline worked on another band. **All / CQ + me**
-filters the list. Hold a decode for the station's details.
+filters the list. Hold a decode for the station's details. Long country
+names are shortened ("Fed. Rep. of Germany" shows as Germany); the full name
+is in the station's details. Stations with a long or unusual call (such as
+PI75VRZA, sent as a "nonstandard" call) can be answered like any other.
 
 **Making a QSO**
 
@@ -33,6 +36,12 @@ The radio only transmits while **TX on** is lit. **TX even/odd** is your
 slot; **− / +** moves your audio frequency (the red line on the scope, or
 drag it). **1–6** pick the next message by hand; **DX call…** sets the
 station, **Free text…** sends up to 13 characters, **Log QSO** logs now.
+
+On a small screen such as the sBitx's 800×480 the controls are compacted so
+they fit without scrolling: the message buttons show only how each message
+ends (**1 EN54**, **2 −10**, … **6 CQ**; the whole message is in the status
+line above them), the buttons read **DX…**, **Text…** and **Log**, and the
+list leaves out the time-offset column.
 
 **Map** shows a world map of the grids heard (yellow), grids in your log
 (green, red when logged today) and your own grid. It works without internet.

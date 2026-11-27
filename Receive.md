@@ -75,7 +75,7 @@ other programs (jeSDR Receive) always get the unprocessed audio.
 
 | Setting | Console name | Default | Values | What it does |
 |---|---|---|---|---|
-| Volume | `AUDIO` | 60 | 0–100 | Speaker volume (the left knob) |
+| Volume | `AUDIO` | 20 | 0–100 | Speaker volume (the left knob) |
 | AGC | `AGC` | SLOW | OFF, SLOW, MED, FAST | Automatic gain control speed |
 | IF gain | `IF` | 60 | 0–100 | Receiver input gain |
 | Auto IF gain | `IFAUTO` | OFF | ON, OFF | Moves the IF gain to keep the band noise steady on the S-meter: less gain when the band is noisy or a signal would overload, more when it is quiet. Set the IF gain you like, then turn it on: it holds that noise level. Setting the IF gain by hand turns it off |
