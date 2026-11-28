@@ -87,6 +87,9 @@ To start jeSDR again:
 - run `sudo systemctl start jesdr` in a terminal or over SSH, or
 - restart the Pi. jeSDR also starts by itself at every power-up.
 
+All the service commands are in
+[Managing the jeSDR service](Managing-the-jeSDR-service).
+
 Console: `system stop`, `system relaunch`.
 
 ## About

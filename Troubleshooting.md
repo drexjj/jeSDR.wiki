@@ -14,6 +14,9 @@ sudo systemctl status jesdr
 journalctl -u jesdr -f
 ```
 
+More commands, such as stopping, restarting and starting at boot, are in
+[Managing the jeSDR service](Managing-the-jeSDR-service).
+
 Nothing else may use the audio codec or the GPIO: remove any other radio
 program from the desktop autostart.
 

@@ -27,5 +27,6 @@
 **Reference**
 - [All settings A–Z](All-settings)
 - [Console commands](Console-commands)
+- [Managing the jeSDR service](Managing-the-jeSDR-service)
 - [Safety and limitations](Safety-and-limitations)
 - [Troubleshooting](Troubleshooting)

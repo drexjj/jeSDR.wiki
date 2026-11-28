@@ -63,6 +63,8 @@ closed source; downloads are on the
 
 - [All settings A–Z](All-settings)
 - [Console commands](Console-commands)
+- [Managing the jeSDR service](Managing-the-jeSDR-service): stop, start,
+  restart, start at boot, status and logs from a terminal
 - [Safety](Safety-and-limitations) and limitations
 - [Troubleshooting](Troubleshooting)
 
