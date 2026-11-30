@@ -76,7 +76,9 @@ recent past.
 ## Control strip
 
 The tiles along the bottom change with the mode: SSB, CW, the digital modes,
-RADE and AM/FM each have their own set.
+FT8/FT4/FT2, RADE and AM/FM each have their own set. In FT8, FT4 and FT2
+**Sidetone** (your own tones while transmitting) takes Volume's place; the
+volume is always on the speaker button at the top.
 
 - **Drag or scroll** a tile to change its value.
 - **Tap** a tile to point the radio's right knob at it; push the knob (or

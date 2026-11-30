@@ -94,7 +94,7 @@ Below the text: **Call** and **RST** of the station you are working,
 |---|---|---|---|---|
 | Speed | `WPM` | 12 | 5–50 | Keyer speed, words per minute |
 | Pitch | `PITCH` | 700 | 100–3000 | CW tone, Hz |
-| Sidetone | `SIDETONE` | 25 | 0–100 | Sidetone level (not affected by volume) |
+| Sidetone | `SIDETONE` | 25 | 0–100 | Sidetone level (not affected by volume); also your FT8/FT4/FT2 tones while transmitting |
 | Break-in delay | `CW_DELAY` | 300 | 50–3000 | Back to receive after this many ms |
 | Key type | `CW_INPUT` | STRAIGHT | STRAIGHT, IAMBIC, IAMBICB, ULTIMAT, BUG | Straight key, bug or paddles |
 | Reverse paddles | `CWREV` | OFF | ON, OFF | Swap the dot and dash paddles (for left-handed operators) |

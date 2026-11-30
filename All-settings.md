@@ -122,7 +122,7 @@ Every setting by its console name, with the menu page it is on. Type
 | `SAVER` | Battery saver | [Power & battery](Power-backup-shutdown-and-about) | AUTO | OFF, ON, AUTO |
 | `SCANPTS` | SWR scan points | [Transmit](Transmit) | 41 | 5–201 |
 | `SCANPWR` | SWR scan drive | [Transmit](Transmit) | 10 | 1–100 |
-| `SIDETONE` | Sidetone | [CW](CW-voice-keyer-and-recordings) | 25 | 0–100 |
+| `SIDETONE` | Sidetone | [CW](CW-voice-keyer-and-recordings), [FT8](Digital-modes) | 25 | 0–100 |
 | `SMCAL10M` | 10 m | [Calibration](PA-power-and-calibration) | 0 | -200–200 |
 | `SMCAL12M` | 12 m | [Calibration](PA-power-and-calibration) | 0 | -200–200 |
 | `SMCAL15M` | 15 m | [Calibration](PA-power-and-calibration) | 0 | -200–200 |

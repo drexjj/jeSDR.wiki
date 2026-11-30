@@ -120,6 +120,11 @@ jeSDR started: some list audio devices only when they start.
 **The desktop's sound goes to the transmitter.** *jeSDR Transmit* was chosen
 as the desktop's output: pick *jeSDR Speaker* in the volume menu.
 
+**WSJT-X, JS8Call or fldigi hear nothing.** Their audio input must be
+*jeSDR Receive* (or the default input, which is *jeSDR Receive*). `status`
+on the console shows *jeSDR Receive in use* while the program listens. An
+earlier build sent silence to *jeSDR Receive*: update jeSDR.
+
 **No sound from SDROxide (or another program) on the radio's speaker.** The
 program must play to *jeSDR Speaker*: choose it as the program's audio
 output or in the desktop's volume menu (the desktop keeps an output you

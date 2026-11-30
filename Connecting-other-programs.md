@@ -62,9 +62,12 @@ loopback cards any more.)
   plays into it, the speaker plays that program instead of the radio's own
   receiver; when it stops, the receiver comes back. The speaker stays quiet
   while transmitting, as always.
-- *jeSDR Receive* and *jeSDR Transmit* ask never to be the default. If you
-  once chose another output in the desktop's volume menu, the desktop keeps
-  that choice: pick *jeSDR Speaker* there (or in the program) instead.
+- *jeSDR Receive* asks to be the desktop's default input, so a program set
+  to the default input hears the radio. *jeSDR Transmit* is never the
+  default: choose it by name in WSJT-X, JS8Call and the like.
+- If you once chose another input or output in the desktop's volume menu,
+  the desktop keeps that choice: pick the jeSDR device there (or in the
+  program) instead.
 
 `status` on the console shows whether a program is using each device. On
 Raspberry Pi OS Lite the package installs PipeWire; programs there (fldigi

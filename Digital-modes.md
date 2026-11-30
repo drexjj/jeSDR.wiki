@@ -43,6 +43,12 @@ ends (**1 EN54**, **2 −10**, … **6 CQ**; the whole message is in the status
 line above them), the buttons read **DX…**, **Text…** and **Log**, and the
 list leaves out the time-offset column.
 
+**Hearing your own tones:** in FT8, FT4 and FT2 the **Sidetone** tile on the
+bottom bar (in place of Volume, which stays on the speaker button at the
+top) sets how loud your outgoing tones play on the speaker while you
+transmit, as CW sidetone does: 0 = quiet. It is the same `SIDETONE` setting
+as in CW. The receiver's volume doesn't change it.
+
 **Map** shows a world map of the grids heard (yellow), grids in your log
 (green, red when logged today) and your own grid. It works without internet.
 
