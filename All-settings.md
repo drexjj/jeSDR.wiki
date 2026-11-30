@@ -14,6 +14,8 @@ Every setting by its console name, with the menu page it is on. Type
 | `BATT` | Battery protection | [Power & battery](Power-backup-shutdown-and-about) | OFF | OFF, LIFEPO4, AGM |
 | `BATT_SHUT` | Shut down when flat | [Power & battery](Power-backup-shutdown-and-about) | OFF | ON, OFF |
 | `BFO` | Birdie shift | [Calibration](PA-power-and-calibration) | 0 | -3000–3000 |
+| `BIRDIE_AUTO` | Birdie reduction | [Calibration](PA-power-and-calibration), [Diagnostics](Diagnostics#birdie-reduction) | ON | ON, OFF |
+| `BIRDIES` | (each band's birdie shift) | set by the [birdie reduction](Diagnostics#birdie-reduction) | (empty) | e.g. `40m:+1200 20m:-600` |
 | `BRIDGE` | SWR bridge | [Calibration](PA-power-and-calibration) | 100 | 25–400 |
 | `BW` | Filter width | [Receive](Receive) | per mode | 50–5000 |
 | `CESSB` | CESSB | [Transmit](Transmit) | OFF | ON, OFF |

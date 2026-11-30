@@ -1,7 +1,8 @@
 # Diagnostics
 
-**More → Diagnostics** has five self-tests for the radio's hardware (PA
-health, receiver health, SWR bridge check, the LPF sweep, audio and I²C). The
+**More → Diagnostics** has six self-tests for the radio's hardware (PA
+health, receiver health, birdie reduction, SWR bridge check, the LPF sweep,
+audio and I²C). The
 [PA bias adjustment](PA-power-and-calibration#pa-bias-adjustment) and the
 [frequency calibration](PA-power-and-calibration#frequency-calibration), which
 use the same machinery, are on the Calibration page. One runs
@@ -62,6 +63,39 @@ more than 8 dB more noise, or a spur 20 dB or more up, is interference made
 inside the radio. A band that has moved more than 4 dB since the last check
 is marked too. Some slope across 80–10 m is normal. The IF gain stays as you
 set it.
+
+## Birdie reduction
+
+The steady tones the receiver check finds ("birdies") are mostly made by the
+radio's own oscillators mixing. The **birdie shift** moves the radio's
+internal frequencies (its BFO and LO) together, so the dial and the transmit
+frequency stay where they are while those tones move. Birdie reduction finds
+the best shift for each band by itself and the radio uses it whenever it is
+on that band.
+
+Put a dummy load or a 50 Ω terminator on the antenna jack and tap **Start**.
+It does not transmit; about four minutes for all bands. On each band it
+listens near three frequencies across the band (one on 60 m, two on 30 m) at
+shifts from −3000 to +3000 Hz in 600 Hz steps, and adds up the power of the
+spurs 12 dB or more above the noise, 1 to 18 kHz either side of the dial. A
+shift is kept only if it is clearly better than the band's present one (6 dB
+less spur power, no stronger spur, no higher noise floor) and still is when
+both are measured once more, so it doesn't chase noise.
+
+The table shows, for each band, the spurs before (count of those 15 dB or
+more up, and the strongest), the birdie shift it chose and the spurs after.
+**Clean** means there was nothing to remove; **No better shift** means the
+spurs that are there don't move with the shift. A spur 20 dB or more up that
+stays is listed under the table: it comes from outside the oscillators (the
+Pi, a switching supply, a USB device), where ferrites on the cables, a closed
+case or another supply help.
+
+**Birdie reduction ON/OFF** (`BIRDIE_AUTO`, also on the Calibration page)
+turns the bands' own shifts on and off; off, every band uses the manual
+[Birdie shift](PA-power-and-calibration#birdie-shift). The shifts in use are
+listed above the Start button (`BIRDIES`, e.g. `40m:+1200 20m:-600`);
+**Clear** forgets them. Bands the reduction didn't change keep the manual
+shift. Run it again after changing the radio's hardware or its supply.
 
 ## SWR bridge check
 
@@ -183,7 +217,8 @@ Does not transmit or tune; about 5 seconds.
 
 ```
 diag pa [bands]              diag rx [bands]
-diag freq [MHz] | apply      diag bridge load|open [W]
+diag birdie [bands] | clear  diag freq [MHz] | apply
+diag bridge load|open [W]
 diag audio
 diag show <test>             diag stop | status | help
 ```

@@ -176,6 +176,10 @@ Moves the radio's internal oscillator by a few Hz so its own spurious tones
 fall outside the audio you hear. Change it only if a steady tone sits on your
 signals.
 
+The [birdie reduction](Diagnostics#birdie-reduction) finds the best shift for
+each band by itself. While **Birdie reduction** is ON, bands with a shift of
+their own use it, and the others use this one.
+
 | Setting | Console name | Default | Values | What it does |
 |---|---|---|---|---|
 | 80 m | `SMCAL80M` | 0 | -200–200 | S-meter calibration on 80 m, dB |
@@ -187,4 +191,5 @@ signals.
 | 15 m | `SMCAL15M` | 0 | -200–200 | S-meter calibration on 15 m, dB |
 | 12 m | `SMCAL12M` | 0 | -200–200 | S-meter calibration on 12 m, dB |
 | 10 m | `SMCAL10M` | 0 | -200–200 | S-meter calibration on 10 m, dB |
-| Birdie shift | `BFO` | 0 | -3000–3000 | Moves the radio’s internal oscillator so its own spurious tones (birdies) fall outside the audio you hear. Change it only if a steady tone sits on your signals; Hz |
+| Birdie shift | `BFO` | 0 | -3000–3000 | Moves the radio’s internal oscillator so its own spurious tones (birdies) fall outside the audio you hear. Change it only if a steady tone sits on your signals; Hz. Bands with their own shift from the birdie reduction use that instead while Birdie reduction is on |
+| Birdie reduction | `BIRDIE_AUTO` | ON | ON, OFF | Each band uses its own birdie shift found by the birdie reduction (More → Diagnostics); off: the Birdie shift on every band |
