@@ -9,4 +9,4 @@ and setting, is in the **jeSDR operating manual**:
 
 Downloads are on the [releases page](https://github.com/drexjj/jeSDR/releases).
 
-jeSDR is Copyright © 2026 J. Kujawa, W9JES. Built on the sBitx software created by Ashhar Farhan, VU2ESE.
+jeSDR is Copyright © 2026 J. Kujawa, W9JES.
