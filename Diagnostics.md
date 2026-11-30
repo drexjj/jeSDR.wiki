@@ -66,36 +66,42 @@ set it.
 
 ## Birdie reduction
 
-The steady tones the receiver check finds ("birdies") are mostly made by the
-radio's own oscillators mixing. The **birdie shift** moves the radio's
-internal frequencies (its BFO and LO) together, so the dial and the transmit
-frequency stay where they are while those tones move. Birdie reduction finds
-the best shift for each band by itself and the radio uses it whenever it is
-on that band.
+The steady tones the receiver check finds ("birdies") are made by the radio
+itself: its oscillators and their mixing products, its clocks, the Pi and the
+supply. Birdie reduction learns them once and then removes them while you
+receive, from the speaker, the waterfall and the IQ sent to programs
+(SDROxide, TCI, HPSDR).
 
 Put a dummy load or a 50 Ω terminator on the antenna jack and tap **Start**.
-It does not transmit; about four minutes for all bands. On each band it
-listens near three frequencies across the band (one on 60 m, two on 30 m) at
-shifts from −3000 to +3000 Hz in 600 Hz steps, and adds up the power of the
-spurs 12 dB or more above the noise, 1 to 18 kHz either side of the dial. A
-shift is kept only if it is clearly better than the band's present one (6 dB
-less spur power, no stronger spur, no higher noise floor) and still is when
-both are measured once more, so it doesn't chase noise.
+It does not transmit; about four minutes for all bands. On each band it steps
+the dial across the band every 30 kHz and, at each spot, notes every steady
+carrier 10 dB or more above the noise from 50 Hz to 20 kHz either side, then
+looks again with the dial 1 kHz higher to see how each one moves when the
+radio retunes: some stay on their own frequency (a clock), some stay put in
+the receiver (they follow the dial), and the oscillators' mixing products
+move faster than the dial. So the radio knows where each birdie will be
+wherever you tune, in any mode.
 
-The table shows, for each band, the spurs before (count of those 15 dB or
-more up, and the strongest), the birdie shift it chose and the spurs after.
-**Clean** means there was nothing to remove; **No better shift** means the
-spurs that are there don't move with the shift. A spur 20 dB or more up that
-stays is listed under the table: it comes from outside the oscillators (the
-Pi, a switching supply, a USB device), where ferrites on the cables, a closed
-case or another supply help.
+While receiving, each birdie expected in view is cancelled by a canceller
+about 3 Hz wide that locks onto it and follows its exact frequency, so a
+signal a few Hz away is untouched. At the end of the run the strongest spot of
+each band is measured again with the cancelling on.
 
-**Birdie reduction ON/OFF** (`BIRDIE_AUTO`, also on the Calibration page)
-turns the bands' own shifts on and off; off, every band uses the manual
-[Birdie shift](PA-power-and-calibration#birdie-shift). The shifts in use are
-listed above the Start button (`BIRDIES`, e.g. `40m:+1200 20m:-600`);
-**Clear** forgets them. Bands the reduction didn't change keep the manual
-shift. Run it again after changing the radio's hardware or its supply.
+The table shows, for each band, the spots it listened at, the birdies it
+learned, the strongest, and what is left of it with the cancelling on
+(**gone** when it is down in the noise). A birdie still 15 dB or more up is
+listed under the table (it may drift more than the canceller follows: run it
+again with the radio warm). Strong carriers that didn't move in step with the
+dial are not learned and are counted there too.
+
+**Birdie reduction ON/OFF** (`BIRDIE`, also on the Calibration page) switches
+the cancelling; **Forget** drops what was learned. The learned birdies are
+kept on the radio (`~/jeSDR/data/birdies.dat`). Run it again after changing
+the radio's hardware or its supply, or the
+[Birdie shift](PA-power-and-calibration#birdie-shift) (the birdies move with
+it, so the learned ones are used only at the shift they were learned at).
+With Birdie reduction on, the receiver check measures what the receiver
+hears; turn it off to see the radio's spurs as they are.
 
 ## SWR bridge check
 

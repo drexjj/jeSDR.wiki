@@ -31,7 +31,7 @@ bridgecal <W>           while TUNE is keyed: match the power reading to a wattme
 lpfsweep start [W] [A,B,C,D] sweep the output low-pass filters into a DUMMY LOAD
 lpfsweep show [all] | stop | status  the stored result (all: every frequency)
 diag pa|rx|birdie|bridge|audio|bias [...]  diagnostics (diag help; see Diagnostics)
-diag birdie clear  forget the bands' own birdie shifts (back to BFO everywhere)
+diag birdie clear  forget the learned birdies (the birdie reduction)
 diag freq [MHz] | freq apply  frequency calibration from WWV/WWVH (see PA power and calibration)
 diag show <test> | stop | status
 diag bias [adjust|manual] | bias done [base_mA now_mA]  PA bias adjustment
